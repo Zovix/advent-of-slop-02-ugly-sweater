@@ -21,21 +21,21 @@
         display: flex; flex-direction: column; align-items: center; justify-content: center;
         background: radial-gradient(circle at 50% 20%, #2b2130 0%, #17121c 70%);
         color: #f3e9d2; font-family: Georgia, 'Times New Roman', serif;
-        padding: 2rem 1rem;
+        padding: 1.25rem 1rem;
       }
       h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); letter-spacing: 0.04em; margin: 0 0 0.25rem; text-shadow: 0 2px 0 #000; }
-      .subtitle { margin: 0 0 1.5rem; opacity: 0.75; font-style: italic; }
-      .stage { position: relative; width: min(56vw, 285px); aspect-ratio: 0.78; }
+      .subtitle { margin: 0 0 0.9rem; opacity: 0.75; font-style: italic; }
+      .stage { position: relative; width: min(50vw, 240px); aspect-ratio: 0.78; }
       .sweater { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.55)); }
-      .controls { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+      .controls { display: flex; gap: 0.75rem; margin-top: 0.8rem; }
       button.mode {
-        font: 700 0.95rem/1 inherit; letter-spacing: 0.05em; text-transform: uppercase;
+        font: 700 0.8rem/1 inherit; letter-spacing: 0.05em; text-transform: uppercase;
         color: #f3e9d2; background: #3a2b3f; border: 2px solid #6b4f73; border-radius: 999px;
-        padding: 0.7rem 1.4rem; cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+        padding: 0.55rem 1.1rem; cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
       }
       button.mode:hover { transform: translateY(-2px); }
       button.mode[aria-pressed="true"] { background: #b8232f; border-color: #ff8f8f; color: #fff; }
-      .hint { margin-top: 1rem; font-size: 0.85rem; opacity: 0.65; max-width: 34rem; text-align: center; }
+      .hint { margin-top: 0.7rem; font-size: 0.85rem; opacity: 0.65; max-width: 34rem; text-align: center; }
       .bulb { animation: blink 1.6s infinite ease-in-out; transform-origin: center; }
       @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.15; } }
       .ornament { animation: fall linear infinite; }
@@ -46,6 +46,16 @@
       @keyframes drift { 0% { transform: translate(0,-10px); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(14px, 230px); opacity: 0; } }
       .cabin-glow { animation: glow 2.6s ease-in-out infinite; }
       @keyframes glow { 0%,100% { opacity: 0.85; } 50% { opacity: 1; } }
+      .panel { display: flex; flex-direction: column; gap: 0.4rem; align-items: center; margin-top: 0.7rem; }
+      .panel-row { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; justify-content: center; }
+      .panel-label { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; min-width: 7.5rem; text-align: right; }
+      .swatch { width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45); cursor: pointer; transition: transform 0.12s ease; }
+      .swatch:hover { transform: scale(1.12); }
+      .swatch[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,0.25); }
+      .chip { font: 600 0.72rem/1 Georgia, serif; letter-spacing: 0.06em; text-transform: uppercase; color: #f3e9d2; background: #33253a; border: 1.5px solid #6b4f73; border-radius: 999px; padding: 0.45rem 0.9rem; cursor: pointer; }
+      .chip[aria-pressed="true"] { background: #b8232f; border-color: #ff8f8f; color: #fff; }
+      .pom-btn { font: 700 0.72rem/1 inherit; letter-spacing: 0.08em; text-transform: uppercase; color: #f3e9d2; background: #4c3822; border: 1.5px solid #b08a4a; border-radius: 999px; padding: 0.5rem 1rem; cursor: pointer; }
+      .pom-btn:hover { transform: translateY(-1px); }
       [data-mode="village"] .tinsel-only,
       [data-mode="tornado"] .village-only { display: none; }
     </style>
