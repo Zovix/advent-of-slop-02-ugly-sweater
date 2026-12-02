@@ -3,20 +3,55 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>Ugly sweater — Advent of AI Slop</title>
+    <meta name="description" content="Day 2 of Advent of AI Slop: pick your ugly — a snow-globe village knit or a tinsel-tornado sweater, and watch it gloriously fall apart." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Ugly sweater — Advent of AI Slop" />
+    <meta property="og:description" content="Day 2 of Advent of AI Slop: pick your ugly — a snow-globe village knit or a tinsel-tornado sweater." />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: radial-gradient(circle at 50% 20%, #2b2130 0%, #17121c 70%);
+        color: #f3e9d2; font-family: Georgia, 'Times New Roman', serif;
+        padding: 2rem 1rem;
+      }
+      h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); letter-spacing: 0.04em; margin: 0 0 0.25rem; text-shadow: 0 2px 0 #000; }
+      .subtitle { margin: 0 0 1.5rem; opacity: 0.75; font-style: italic; }
+      .stage { position: relative; width: min(56vw, 285px); aspect-ratio: 0.78; }
+      .sweater { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.55)); }
+      .controls { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+      button.mode {
+        font: 700 0.95rem/1 inherit; letter-spacing: 0.05em; text-transform: uppercase;
+        color: #f3e9d2; background: #3a2b3f; border: 2px solid #6b4f73; border-radius: 999px;
+        padding: 0.7rem 1.4rem; cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+      }
+      button.mode:hover { transform: translateY(-2px); }
+      button.mode[aria-pressed="true"] { background: #b8232f; border-color: #ff8f8f; color: #fff; }
+      .hint { margin-top: 1rem; font-size: 0.85rem; opacity: 0.65; max-width: 34rem; text-align: center; }
+      .bulb { animation: blink 1.6s infinite ease-in-out; transform-origin: center; }
+      @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.15; } }
+      .ornament { animation: fall linear infinite; }
+      @keyframes fall { 0% { transform: translateY(-12vh) rotate(0deg); opacity: 0; } 8% { opacity: 1; } 100% { transform: translateY(108vh) rotate(340deg); opacity: 0.9; } }
+      .train { animation: run 7s linear infinite; }
+      @keyframes run { 0% { transform: translateX(-40px); } 100% { transform: translateX(360px); } }
+      .snowflake { animation: drift 9s linear infinite; }
+      @keyframes drift { 0% { transform: translate(0,-10px); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(14px, 230px); opacity: 0; } }
+      .cabin-glow { animation: glow 2.6s ease-in-out infinite; }
+      @keyframes glow { 0%,100% { opacity: 0.85; } 50% { opacity: 1; } }
+      [data-mode="village"] .tinsel-only,
+      [data-mode="tornado"] .village-only { display: none; }
+    </style>
   </head>
   <body>
-    <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
+    <advent-badge day="2" name="Ugly sweater"></advent-badge>
     <main id="app"></main>
   </body>
 </html>
